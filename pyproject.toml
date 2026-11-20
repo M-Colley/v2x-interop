@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "v2x-interop"
+version = "0.1.0"
+description = "Multiparty interoperable V2X standards (ISO 15118-20, OCPP 2.1, OpenADR 3.0), semi-empirical EV battery SOH attribution, UK DNO ENA G99/G100 feeder envelopes, and 2 GW flexibility scale-up analytics."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mark Colley" }]
+requires-python = ">=3.10"
+keywords = [
+    "V2X",
+    "V2G",
+    "V2H",
+    "V2B",
+    "ISO-15118-20",
+    "OCPP-2.1",
+    "OpenADR-3.0",
+    "ENA-G100",
+    "battery-SOH",
+    "IEA-Task-53",
+    "flexibility",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pydantic>=2.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/M-Colley/v2x-interop"
+Issues = "https://github.com/M-Colley/v2x-interop/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["v2x_interop"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
